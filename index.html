@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Owen Tsebe — Credit Risk &amp; Quantitative Modelling</title>
+<meta name="description" content="Owen Tsebe is a Johannesburg-based quantitative analyst building credit-risk models: WOE scorecards, PD baselines and AML alert triage, with the validation and documentation to match.">
+<meta name="theme-color" content="#FAF8F4">
+<link rel="canonical" href="https://owentsebe.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Owen Tsebe — Credit Risk &amp; Quantitative Modelling">
+<meta property="og:description" content="Credit-risk models built the way a bank's model development team builds them: scorecards, PD baselines, alert triage — and honest validation.">
+<meta property="og:url" content="https://owentsebe.com/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230B4F4A'/><text x='50' y='70' font-family='Georgia,serif' font-size='54' fill='%23FAF8F4' text-anchor='middle'>OT</text></svg>">
+<style>
+  :root{
+    --paper:#FAF8F4;
+    --paper-2:#F3EFE7;
+    --ink:#14181F;
+    --ink-soft:#4C5563;
+    --ink-faint:#7A8190;
+    --line:#DCD5C7;
+    --accent:#0B4F4A;
+    --accent-soft:#E4EEEA;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+    --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+    --measure:66ch;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:var(--sans);font-size:17px;line-height:1.65;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+    font-feature-settings:"kern","liga","onum";
+  }
+  a{color:inherit}
+  ::selection{background:var(--accent-soft);color:var(--ink)}
+
+  .wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+  @media (max-width:640px){.wrap{padding:0 20px}}
+
+  /* ---------- header ---------- */
+  .site-head{
+    position:sticky;top:0;z-index:20;background:rgba(250,248,244,.88);
+    backdrop-filter:saturate(140%) blur(8px);
+    border-bottom:1px solid transparent;transition:border-color .25s ease;
+  }
+  .site-head.scrolled{border-bottom-color:var(--line)}
+  .site-head .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:20px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;letter-spacing:-.01em}
+  .brand .mark{
+    width:26px;height:26px;border-radius:3px;background:var(--accent);color:var(--paper);
+    font-family:var(--serif);font-size:13px;display:grid;place-items:center;letter-spacing:0
+  }
+  nav{display:flex;gap:26px;font-size:14px}
+  nav a{text-decoration:none;color:var(--ink-soft);position:relative;padding:4px 0}
+  nav a:hover{color:var(--ink)}
+  nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .2s ease}
+  nav a:hover::after{transform:scaleX(1)}
+  @media (max-width:640px){nav{gap:16px;font-size:13px} nav a.hide-sm{display:none}}
+
+  /* ---------- hero ---------- */
+  .hero{padding:84px 0 72px;border-bottom:1px solid var(--line)}
+  .eyebrow{
+    display:flex;align-items:center;gap:12px;margin:0 0 26px;
+    font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint);font-weight:600
+  }
+  .eyebrow::before{content:"";width:28px;height:1px;background:var(--ink-faint);display:inline-block}
+  h1{
+    font-family:var(--serif);font-weight:400;font-size:clamp(44px,7vw,76px);
+    line-height:1.02;letter-spacing:-.02em;margin:0 0 22px;max-width:16ch
+  }
+  .lede{font-size:clamp(18px,2.2vw,21px);line-height:1.55;color:var(--ink-soft);max-width:58ch;margin:0 0 34px}
+  .lede strong{color:var(--ink);font-weight:600}
+  .actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;text-decoration:none;
+    padding:12px 18px;border-radius:4px;font-size:14.5px;font-weight:600;
+    border:1px solid var(--accent);background:var(--accent);color:#fff;
+    transition:transform .15s ease,background .15s ease,color .15s ease
+  }
+  .btn:hover{background:#093E3A;transform:translateY(-1px)}
+  .btn.ghost{background:transparent;color:var(--accent);border-color:var(--line)}
+  .btn.ghost:hover{border-color:var(--accent);background:var(--accent-soft)}
+  .btn svg{width:15px;height:15px}
+
+  .stats{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:56px 0 0;
+    border-top:1px solid var(--line);max-width:760px
+  }
+  .stat{padding:20px 24px 0 0}
+  .stat + .stat{padding-left:24px;border-left:1px solid var(--line)}
+  .stat b{display:block;font-family:var(--serif);font-size:26px;font-weight:400;letter-spacing:-.01em;line-height:1.2}
+  .stat span{font-size:12.5px;color:var(--ink-faint);letter-spacing:.02em}
+  @media (max-width:640px){
+    .stats{grid-template-columns:1fr;max-width:none}
+    .stat{padding:16px 0 0}
+    .stat + .stat{padding-left:0;border-left:0;border-top:1px solid var(--line);margin-top:16px}
+  }
+
+  /* ---------- section framing ---------- */
+  section{padding:76px 0;border-bottom:1px solid var(--line)}
+  section:last-of-type{border-bottom:0}
+  .sec-head{display:grid;grid-template-columns:200px 1fr;gap:36px;margin-bottom:44px;align-items:start}
+  .sec-num{font-family:var(--mono);font-size:12px;color:var(--ink-faint);letter-spacing:.06em;padding-top:8px}
+  h2{font-family:var(--serif);font-weight:400;font-size:clamp(27px,3.4vw,36px);line-height:1.15;letter-spacing:-.015em;margin:0 0 12px}
+  .sec-intro{color:var(--ink-soft);max-width:var(--measure);margin:0;font-size:16.5px}
+  @media (max-width:820px){
+    .sec-head{grid-template-columns:1fr;gap:10px}
+    .sec-num{padding-top:0}
+  }
+
+  /* ---------- work ---------- */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  @media (max-width:900px){.grid{grid-template-columns:1fr}}
+  .card{
+    display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:6px;
+    padding:26px 24px 22px;text-decoration:none;position:relative;
+    transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease
+  }
+  .card:hover{transform:translateY(-3px);box-shadow:0 14px 34px -22px rgba(20,24,31,.45);border-color:#C9C0AE}
+  .card .tag{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+  .card h3{font-family:var(--serif);font-weight:400;font-size:22px;line-height:1.25;margin:0 0 10px;letter-spacing:-.01em}
+  .card p{color:var(--ink-soft);font-size:14.5px;line-height:1.6;margin:0 0 20px}
+  .metrics{border-top:1px solid var(--line);padding-top:14px;margin-top:auto;display:flex;flex-direction:column;gap:6px}
+  .metric{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--ink-faint)}
+  .metric b{font-family:var(--mono);font-weight:600;color:var(--ink);font-size:13px;font-variant-numeric:tabular-nums}
+  .card .more{margin-top:18px;font-size:13.5px;font-weight:600;color:var(--accent);display:inline-flex;align-items:center;gap:6px}
+  .card .more svg{width:13px;height:13px;transition:transform .18s ease}
+  .card:hover .more svg{transform:translate(2px,-2px)}
+
+  /* ---------- about ---------- */
+  .about{display:grid;grid-template-columns:1.55fr 1fr;gap:56px}
+  @media (max-width:820px){.about{grid-template-columns:1fr;gap:36px}}
+  .about p{margin:0 0 18px;max-width:60ch;color:var(--ink-soft)}
+  .about p strong{color:var(--ink);font-weight:600}
+  .about p.lead{font-size:18.5px;color:var(--ink);line-height:1.6}
+  .facts{border-top:2px solid var(--ink);padding-top:0}
+  .fact{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font-size:14px}
+  .fact dt{color:var(--ink-faint);margin:0}
+  .fact dd{margin:0;color:var(--ink)}
+  .fact dd small{display:block;color:var(--ink-faint);font-size:12.5px;line-height:1.45;margin-top:2px}
+
+  /* ---------- experience ---------- */
+  .timeline{border-top:1px solid var(--line);max-width:840px}
+  .role{display:grid;grid-template-columns:180px 1fr;gap:28px;padding:26px 0;border-bottom:1px solid var(--line)}
+  .role .when{font-family:var(--mono);font-size:12px;color:var(--ink-faint);padding-top:5px;letter-spacing:.02em}
+  .role h3{font-size:18px;font-weight:600;margin:0 0 2px;letter-spacing:-.005em}
+  .role .org{font-size:14px;color:var(--ink-soft);margin:0 0 12px}
+  .role ul{margin:0;padding-left:18px;color:var(--ink-soft);font-size:14.5px}
+  .role li{margin-bottom:5px}
+  @media (max-width:720px){
+    .role{grid-template-columns:1fr;gap:8px}
+    .role .when{padding-top:0}
+  }
+
+  /* ---------- skills ---------- */
+  .skills{display:grid;grid-template-columns:repeat(2,1fr);gap:30px 48px}
+  @media (max-width:720px){.skills{grid-template-columns:1fr}}
+  .skill h3{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);font-weight:600;margin:0 0 10px}
+  .skill p{margin:0;font-size:14.5px;color:var(--ink-soft);line-height:1.7;border-top:1px solid var(--line);padding-top:12px}
+
+  /* ---------- contact ---------- */
+  .contact{padding:88px 0 96px}
+  .contact h2{font-size:clamp(30px,4.6vw,46px);max-width:20ch;margin-bottom:18px}
+  .contact p{color:var(--ink-soft);max-width:52ch;margin:0 0 32px}
+  .links{display:flex;flex-wrap:wrap;gap:10px}
+  .link{
+    display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-size:14.5px;font-weight:500;
+    border:1px solid var(--line);padding:11px 16px;border-radius:4px;background:#fff;
+    transition:border-color .18s ease,background .18s ease
+  }
+  .link:hover{border-color:var(--accent);background:var(--accent-soft)}
+  .link svg{width:15px;height:15px;color:var(--accent)}
+
+  footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:13px;color:var(--ink-faint)}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+  /* ---------- reveal ---------- */
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+  /* ---------- print ---------- */
+  @media print{
+    .site-head,.actions,.links{display:none}
+    body{background:#fff;font-size:11pt}
+    section,.hero{border:0;padding:18px 0}
+    .card,.link{box-shadow:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-head" id="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="mark">OT</span><span>Owen Tsebe</span></a>
+    <nav aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#about" class="hide-sm">About</a>
+      <a href="#experience" class="hide-sm">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <p class="eyebrow">Credit risk · Financial modelling · Johannesburg</p>
+      <h1 id="hero-title">Credit-risk models, built to survive model risk.</h1>
+      <p class="lede">
+        I'm Owen Tsebe, a quantitative analyst working on <strong>corporate and retail credit risk</strong> —
+        probability of default, scorecards, and financial-crime triage. My work is as much about
+        validation, calibration and honest reporting as it is about the model itself.
+      </p>
+      <div class="actions">
+        <a class="btn" href="#work">See the work
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+        </a>
+        <a class="btn ghost" href="assets/owen-tsebe-cv.pdf">Download CV
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>
+        </a>
+        <a class="btn ghost" href="https://github.com/ok-oj">GitHub
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
+        </a>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><b>3</b><span>end-to-end credit-risk projects</span></div>
+        <div class="stat"><b>5.1M</b><span>transactions modelled for AML triage</span></div>
+        <div class="stat"><b>Gini 0.64</b><span>retail scorecard, holdout</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work" aria-labelledby="work-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-num">01 — Selected work</div>
+        <div>
+          <h2 id="work-title">Three models, three different jobs.</h2>
+          <p class="sec-intro">
+            Each repository is a complete piece of work: data pipeline, model, tests, a written report,
+            and the metrics I'd actually quote to a credit committee — including where the model is weak.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid">
+        <a class="card reveal" href="https://github.com/ok-oj/cib-credit-rating">
+          <div class="tag">Corporate &amp; institutional banking</div>
+          <h3>Corporate credit rating from financial ratios</h3>
+          <p>
+            Can a model reproduce an agency's published rating from 16 ratios and a sector?
+            Evaluated two ways — unseen obligors and held-out years — and it reports where the
+            number flatters itself.
+          </p>
+          <div class="metrics">
+            <div class="metric"><span>AUC, unseen obligors</span><b>0.816</b></div>
+            <div class="metric"><span>Quadratic kappa, 4 grades</span><b>0.499</b></div>
+            <div class="metric"><span>Ratings · companies</span><b>7,800 · 678</b></div>
+          </div>
+          <span class="more">Read the repository
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
+          </span>
+        </a>
+
+        <a class="card reveal" href="https://github.com/ok-oj/sa-credit-scorecard">
+          <div class="tag">Retail credit</div>
+          <h3>Application scorecard, the way a bank builds one</h3>
+          <p>
+            Monotone WOE binning, a logistic model scaled to points, Gini and KS on holdout,
+            PSI for monitoring, and adverse-action reason codes for declined applicants.
+          </p>
+          <div class="metrics">
+            <div class="metric"><span>Gini, holdout</span><b>0.636</b></div>
+            <div class="metric"><span>KS, holdout</span><b>0.480</b></div>
+            <div class="metric"><span>Bad rate, top band</span><b>4.0%</b></div>
+          </div>
+          <span class="more">Read the repository
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
+          </span>
+        </a>
+
+        <a class="card reveal" href="https://github.com/ok-oj/aml-alert-triage">
+          <div class="tag">Financial crime</div>
+          <h3>AML alert triage at a fixed analyst budget</h3>
+          <p>
+            Of the alerts a unit can work this week, how many are real? Ranked account-level
+            behaviour across 5 million payments, trained and tested strictly out of time.
+          </p>
+          <div class="metrics">
+            <div class="metric"><span>Precision, top 100 alerts</span><b>12.0%</b></div>
+            <div class="metric"><span>Lift over random</span><b>42.5×</b></div>
+            <div class="metric"><span>Base rate</span><b>0.28%</b></div>
+          </div>
+          <span class="more">Read the repository
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-num">02 — About</div>
+        <div><h2 id="about-title">Statistics, with the plumbing done properly.</h2></div>
+      </div>
+
+      <div class="about">
+        <div class="reveal">
+          <p class="lead">
+            I trained in mathematical sciences — computer science and statistics — and spent a year
+            as a data analyst inside a compliance and risk function, where data quality, audit trails
+            and POPIA obligations are not optional.
+          </p>
+          <p>
+            That background shapes how I model. A scorecard isn't finished when the AUC is high; it's
+            finished when the bins are monotone, the points are interpretable, the cut-off maps to a
+            business decision, and a reviewer can retrace every step from raw data to score.
+          </p>
+          <p>
+            My projects lean deliberately toward banking: corporate ratings, retail scorecards,
+            IFRS 9-style PD work, and financial-crime triage. I write the tests, I write the report,
+            and I quote the out-of-sample number — not the one that flatters the model.
+          </p>
+        </div>
+
+        <dl class="facts reveal">
+          <div class="fact"><dt>Based in</dt><dd>Johannesburg, South Africa</dd></div>
+          <div class="fact"><dt>Focus</dt><dd>Credit risk · PD &amp; scorecards · IFRS 9</dd></div>
+          <div class="fact"><dt>Education</dt><dd>BSc Mathematical Sciences<small>Computer Science &amp; Statistics · University of Limpopo</small></dd></div>
+          <div class="fact"><dt>Experience</dt><dd>Data Analyst Intern<small>Credico — Compliance &amp; Risk · 2025–2026</small></dd></div>
+          <div class="fact"><dt>Open to</dt><dd>Credit-risk and quantitative analyst roles<small>Hybrid or on-site, Gauteng</small></dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience" aria-labelledby="exp-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-num">03 — Experience</div>
+        <div><h2 id="exp-title">Where the work has been done.</h2></div>
+      </div>
+
+      <div class="timeline">
+        <div class="role reveal">
+          <div class="when">May 2025 — Apr 2026</div>
+          <div>
+            <h3>Data Analyst Intern</h3>
+            <p class="org">Credico — Compliance &amp; Risk Department, Johannesburg</p>
+            <ul>
+              <li>Analysed operational and regulatory datasets to surface patterns, anomalies and risk indicators for compliance and risk functions.</li>
+              <li>Cleaned, validated and prepared datasets, owning data quality and integrity for downstream analysis.</li>
+              <li>Produced stakeholder reports and insights that fed departmental decisions, within a regulated, audit-trailed environment.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="role reveal">
+          <div class="when">2019 — 2024</div>
+          <div>
+            <h3>BSc Mathematical Sciences</h3>
+            <p class="org">University of Limpopo — Computer Science &amp; Statistics</p>
+            <ul>
+              <li>Coursework in statistical modelling, probability and inference, database systems and machine learning foundations.</li>
+              <li>Applied statistics to real datasets throughout: regression, time series, classification and clustering.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" aria-labelledby="skills-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-num">04 — Toolkit</div>
+        <div><h2 id="skills-title">What I build with.</h2></div>
+      </div>
+
+      <div class="skills">
+        <div class="skill reveal">
+          <h3>Programming</h3>
+          <p>Python (pandas, NumPy, scikit-learn, statsmodels), SQL, Bash, Git — with test-driven development and modular packaging as the default, not an afterthought.</p>
+        </div>
+        <div class="skill reveal">
+          <h3>Modelling</h3>
+          <p>Logistic regression, WOE binning, Ridge/Lasso, AR/ARMA, GARCH, tree ensembles and gradient boosting; calibration, discrimination and stability diagnostics.</p>
+        </div>
+        <div class="skill reveal">
+          <h3>Data engineering</h3>
+          <p>ETL pipelines, feature engineering, class-imbalance handling, multi-source cleaning and validation, data-integrity checks across SQL, NoSQL and file stores.</p>
+        </div>
+        <div class="skill reveal">
+          <h3>Governance</h3>
+          <p>POPIA-aware handling, documented methodology and assumptions, model documentation and data lineage — the trail a model risk review asks for.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div class="sec-num" style="margin-bottom:18px">05 — Contact</div>
+      <h2 id="contact-title">If you're hiring for credit risk, let's talk.</h2>
+      <p>
+        I'm looking for a role where I can own quantitative delivery end to end — model development,
+        validation and the conversation with the people who use the output.
+      </p>
+      <div class="links">
+        <a class="link" href="mailto:owentsebe@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+          owentsebe@gmail.com
+        </a>
+        <a class="link" href="https://github.com/ok-oj">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 00-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1.1 1.9 2.8 1.4 3.5 1 .1-.8.4-1.4.8-1.7-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 016 0C17.9 4.7 19 5 19 5c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0012 .5z"/></svg>
+          github.com/ok-oj
+        </a>
+        <a class="link" href="assets/owen-tsebe-cv.pdf">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
+          CV (PDF)
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Owen Tsebe · Johannesburg</span>
+    <span>Built by hand. No trackers.</span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const head = document.querySelector('.site-head');
+  const onScroll = () => head.classList.toggle('scrolled', window.scrollY > 8);
+  onScroll();
+  addEventListener('scroll', onScroll, {passive: true});
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }, {rootMargin: '0px 0px -8% 0px', threshold: 0.08});
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  } else {
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+  }
+</script>
+</body>
+</html>
