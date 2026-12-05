@@ -22,6 +22,7 @@
     --line:#DCD5C7;
     --accent:#0B4F4A;
     --accent-soft:#E4EEEA;
+    --warm:#B4763C;
     --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
     --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
     --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
@@ -37,13 +38,14 @@
   }
   a{color:inherit}
   ::selection{background:var(--accent-soft);color:var(--ink)}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
 
   .wrap{max-width:1120px;margin:0 auto;padding:0 28px}
   @media (max-width:640px){.wrap{padding:0 20px}}
 
   /* ---------- header ---------- */
   .site-head{
-    position:sticky;top:0;z-index:20;background:rgba(250,248,244,.88);
+    position:sticky;top:0;z-index:30;background:rgba(250,248,244,.88);
     backdrop-filter:saturate(140%) blur(8px);
     border-bottom:1px solid transparent;transition:border-color .25s ease;
   }
@@ -58,11 +60,26 @@
   nav a{text-decoration:none;color:var(--ink-soft);position:relative;padding:4px 0}
   nav a:hover{color:var(--ink)}
   nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .2s ease}
-  nav a:hover::after{transform:scaleX(1)}
-  @media (max-width:680px){nav{gap:15px;font-size:13px} nav a.hide-sm{display:none}}
+  nav a:hover::after,nav a[aria-current="true"]::after{transform:scaleX(1)}
+  nav a[aria-current="true"]{color:var(--ink)}
+  @media (max-width:720px){nav{gap:14px;font-size:13px} nav a.hide-sm{display:none}}
 
   /* ---------- hero ---------- */
-  .hero{padding:80px 0 66px;border-bottom:1px solid var(--line)}
+  .hero{padding:80px 0 66px;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+  .hero .wrap{position:relative;z-index:1}
+  .lens{position:absolute;inset:0;pointer-events:none;z-index:0;opacity:0;transition:opacity .45s ease}
+  .hero.lens-on .lens{opacity:1}
+  .lens::before{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(360px circle at var(--mx,50%) var(--my,30%), rgba(11,79,74,.075), transparent 72%);
+  }
+  .lens::after{
+    content:"";position:absolute;inset:0;
+    background-image:radial-gradient(rgba(20,24,31,.42) 1px, transparent 1px);
+    background-size:24px 24px;
+    -webkit-mask-image:radial-gradient(330px circle at var(--mx,50%) var(--my,30%), #000 0%, transparent 68%);
+    mask-image:radial-gradient(330px circle at var(--mx,50%) var(--my,30%), #000 0%, transparent 68%);
+  }
   .eyebrow{
     display:flex;align-items:center;gap:12px;margin:0 0 26px;
     font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint);font-weight:600
@@ -123,10 +140,15 @@
   .rows{border-top:1px solid var(--ink)}
   .row{
     display:grid;grid-template-columns:46px 1.35fr 1fr 34px;gap:26px;align-items:start;
-    padding:26px 0;border-bottom:1px solid var(--line);text-decoration:none;
+    padding:26px 0;border-bottom:1px solid var(--line);text-decoration:none;position:relative;
     transition:background .18s ease,padding .18s ease
   }
+  .row::after{
+    content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--accent);
+    transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.2,.7,.2,1)
+  }
   .row:hover{background:#fff;padding-left:14px;padding-right:14px}
+  .row:hover::after{transform:scaleX(1)}
   .row .n{font-family:var(--mono);font-size:12px;color:var(--ink-faint);padding-top:4px}
   .row h3{font-family:var(--serif);font-weight:400;font-size:23px;line-height:1.25;margin:0 0 6px;letter-spacing:-.01em}
   .row .sub{font-size:14px;color:var(--ink-soft);margin:0;max-width:42ch}
@@ -147,6 +169,98 @@
     margin-top:26px;font-size:14px;color:var(--ink-soft);display:flex;gap:10px;align-items:flex-start;max-width:74ch
   }
   .work-note .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none;margin-top:8px}
+
+  /* ---------- interactive demo ---------- */
+  .demo{border:1px solid var(--line);background:#fff;border-radius:6px;overflow:hidden}
+  .tabs{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--line);background:var(--paper)}
+  .tab{
+    appearance:none;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;
+    font-family:var(--sans);font-size:13.5px;font-weight:500;color:var(--ink-faint);
+    padding:14px 18px;cursor:pointer;transition:color .15s ease,border-color .15s ease,background .15s ease
+  }
+  .tab:hover{color:var(--ink);background:rgba(255,255,255,.7)}
+  .tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent);background:#fff}
+  .t-short{display:none}
+  @media (max-width:560px){
+    .tabs{flex-wrap:nowrap}
+    .tab{padding:13px 14px;font-size:13px;flex:1 1 auto;text-align:center}
+    .t-full{display:none}
+    .t-short{display:inline}
+  }
+  .panel{padding:30px 30px 26px;display:none}
+  .panel.active{display:block}
+  @media (max-width:560px){.panel{padding:22px 18px 20px}}
+  .demo-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:start}
+  @media (max-width:860px){.demo-grid{grid-template-columns:1fr;gap:26px}}
+  .demo-kicker{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin:0 0 16px}
+
+  /* segmented control */
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:4px;overflow:hidden;margin-bottom:26px;background:var(--paper)}
+  .seg button{
+    appearance:none;border:0;background:none;font-family:var(--sans);font-size:13px;font-weight:500;
+    color:var(--ink-soft);padding:9px 15px;cursor:pointer;transition:background .15s ease,color .15s ease
+  }
+  .seg button + button{border-left:1px solid var(--line)}
+  .seg button[aria-pressed="true"]{background:var(--accent);color:#fff}
+
+  /* bars */
+  .bars{display:flex;flex-direction:column;gap:16px}
+  .bar-row .lbl{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--ink-soft);margin-bottom:6px}
+  .bar-row .lbl b{font-family:var(--mono);color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+  .track{height:9px;background:var(--paper-2);border-radius:2px;overflow:hidden}
+  .fill{height:100%;background:#C9C0AE;border-radius:2px;transition:width .55s cubic-bezier(.2,.7,.2,1),background .3s ease}
+  .bar-row.on .fill{background:var(--accent)}
+  .bar-row.on .lbl{color:var(--ink)}
+  .bar-note{font-size:12px;color:var(--ink-faint);margin:14px 0 0;line-height:1.5}
+
+  .big{font-family:var(--serif);font-size:clamp(38px,5vw,54px);line-height:1;letter-spacing:-.02em;margin:0 0 6px;font-variant-numeric:tabular-nums}
+  .big-label{font-size:12.5px;color:var(--ink-faint);letter-spacing:.02em;margin:0;line-height:1.5}
+  .callout{
+    margin-top:22px;padding:14px 16px;border-left:2px solid var(--warm);background:#FBF6EE;
+    font-size:13.5px;color:var(--ink-soft);line-height:1.55;border-radius:0 3px 3px 0
+  }
+  .callout strong{color:var(--ink);font-weight:600}
+
+  /* slider */
+  .range-wrap{margin:6px 0 20px}
+  input[type=range]{
+    -webkit-appearance:none;appearance:none;width:100%;height:22px;background:transparent;cursor:grab;margin:0;display:block
+  }
+  input[type=range]:active{cursor:grabbing}
+  input[type=range]::-webkit-slider-runnable-track{height:3px;background:var(--line);border-radius:2px}
+  input[type=range]::-moz-range-track{height:3px;background:var(--line);border-radius:2px}
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--accent);
+    border:3px solid #fff;box-shadow:0 1px 4px rgba(20,24,31,.3);margin-top:-7px
+  }
+  input[type=range]::-moz-range-thumb{
+    width:16px;height:16px;border-radius:50%;background:var(--accent);border:3px solid #fff;
+    box-shadow:0 1px 4px rgba(20,24,31,.3)
+  }
+  .ticks{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--ink-faint);margin-top:4px;padding:0 2px}
+  .readout{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;border-top:1px solid var(--line);padding-top:18px}
+  .readout div span{display:block;font-size:11.5px;color:var(--ink-faint);letter-spacing:.03em;margin-bottom:3px}
+  .readout div b{font-family:var(--mono);font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}
+
+  /* band chart */
+  .bands{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;align-items:end;height:210px}
+  .band{
+    appearance:none;border:0;background:none;padding:0;cursor:pointer;position:relative;
+    display:flex;flex-direction:column;justify-content:flex-end;height:100%;font-family:var(--sans)
+  }
+  .band .col{
+    display:block;background:var(--paper-2);border-top:2px solid #C9C0AE;height:var(--h);min-height:6px;
+    transition:background .2s ease,border-color .2s ease
+  }
+  .band:hover .col,.band:focus-visible .col,.band.on .col{background:var(--accent-soft);border-top-color:var(--accent)}
+  .band .val{
+    position:absolute;top:-4px;left:0;right:0;text-align:center;font-family:var(--mono);font-size:11.5px;
+    color:var(--ink-soft);opacity:0;transform:translateY(4px);transition:opacity .18s ease,transform .18s ease;
+    pointer-events:none
+  }
+  .band:hover .val,.band:focus-visible .val,.band.on .val{opacity:1;transform:none}
+  .band .lab{display:block;font-family:var(--mono);font-size:10.5px;color:var(--ink-faint);text-align:center;padding-top:8px;letter-spacing:-.01em}
+  .band-sel{margin-top:16px;font-size:13.5px;color:var(--ink-soft);min-height:20px;line-height:1.5}
 
   /* ---------- approach ---------- */
   .principles{display:grid;grid-template-columns:repeat(2,1fr);gap:0 56px}
@@ -200,7 +314,9 @@
     transition:border-color .18s ease,background .18s ease
   }
   .link:hover{border-color:var(--accent);background:var(--accent-soft)}
-  .link svg{width:15px;height:15px;color:var(--accent)}
+  .link svg{width:15px;height:15px;color:var(--accent);flex:none}
+  button.link{cursor:pointer;font-family:inherit}
+  .link.copied{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
 
   footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:13px;color:var(--ink-faint)}
   footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
@@ -208,10 +324,15 @@
   /* ---------- reveal ---------- */
   .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
   .reveal.in{opacity:1;transform:none}
-  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+  @media (prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none}
+    .fill,.col{transition:none}
+  }
+
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 
   @media print{
-    .site-head,.actions,.links,.strip{display:none}
+    .site-head,.actions,.links,.strip,.demo{display:none}
     body{background:#fff;font-size:11pt}
     section,.hero{border:0;padding:16px 0}
     .reveal{opacity:1;transform:none}
@@ -225,9 +346,9 @@
     <a class="brand" href="#top"><span class="mark">OT</span><span>Owen Tsebe</span></a>
     <nav aria-label="Sections">
       <a href="#work">Work</a>
-      <a href="#approach" class="hide-sm">Approach</a>
+      <a href="#explore">Try it</a>
       <a href="#about" class="hide-sm">About</a>
-      <a href="#contact">Contact</a>
+      <a href="#contact" class="hide-sm">Contact</a>
     </nav>
   </div>
 </header>
@@ -235,6 +356,7 @@
 <main>
 
   <section class="hero" aria-labelledby="hero-title">
+    <div class="lens" aria-hidden="true"></div>
     <div class="wrap">
       <p class="eyebrow">Machine learning · Statistics · Experimentation</p>
       <h1 id="hero-title">Models and experiments, checked against reality.</h1>
@@ -247,11 +369,11 @@
         <a class="btn" href="#work">Selected work
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
         </a>
-        <a class="btn ghost" href="assets/owen-tsebe-cv.pdf">Download CV
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>
+        <a class="btn ghost" href="#explore">Try the numbers
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
         </a>
-        <a class="btn ghost" href="https://github.com/ok-oj">GitHub
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
+        <a class="btn ghost" href="assets/owen-tsebe-cv.pdf">CV
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>
         </a>
       </div>
 
@@ -357,10 +479,112 @@
     </div>
   </section>
 
+  <section id="explore" aria-labelledby="explore-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-num">03 — Try it</div>
+        <div>
+          <h2 id="explore-title">The results, without the slide.</h2>
+          <p class="sec-intro">
+            Three of the numbers above, made playable. Everything here is real output from the
+            repositories — including the parts that make the model look worse.
+          </p>
+        </div>
+      </div>
+
+      <div class="demo reveal">
+        <div class="tabs" role="tablist" aria-label="Explore three evaluations">
+          <button class="tab" role="tab" id="tab-protocol" aria-controls="p-protocol" aria-selected="true"><span class="t-full">Validation protocol</span><span class="t-short">Protocol</span></button>
+          <button class="tab" role="tab" id="tab-budget" aria-controls="p-budget" aria-selected="false" tabindex="-1"><span class="t-full">Analyst budget</span><span class="t-short">Budget</span></button>
+          <button class="tab" role="tab" id="tab-bands" aria-controls="p-bands" aria-selected="false" tabindex="-1"><span class="t-full">Score bands</span><span class="t-short">Bands</span></button>
+        </div>
+
+        <!-- protocol -->
+        <div class="panel active" id="p-protocol" role="tabpanel" aria-labelledby="tab-protocol">
+          <div class="demo-grid">
+            <div>
+              <p class="demo-kicker">Same model, two ways to score it</p>
+              <div class="seg" role="group" aria-label="Validation protocol">
+                <button type="button" data-proto="grouped" aria-pressed="true">Unseen obligors</button>
+                <button type="button" data-proto="temporal" aria-pressed="false">Held-out years</button>
+              </div>
+              <div class="bars">
+                <div class="bar-row on" id="bar-grouped">
+                  <div class="lbl"><span>Grouped by company · 5 folds</span><b>0.816</b></div>
+                  <div class="track"><div class="fill" style="width:38.7%"></div></div>
+                </div>
+                <div class="bar-row" id="bar-temporal">
+                  <div class="lbl"><span>Temporal holdout · next years</span><b>0.884</b></div>
+                  <div class="track"><div class="fill" style="width:61.3%"></div></div>
+                </div>
+              </div>
+              <p class="bar-note">Bars start at an AUC of 0.70 so the gap is visible; they are not drawn from zero.</p>
+            </div>
+            <div>
+              <p class="big-label" id="proto-caption">The number to quote</p>
+              <p class="big" id="auc-val">0.816</p>
+              <p class="big-label" id="auc-sub">ROC AUC for a company the model has never seen</p>
+              <div class="callout" id="proto-callout" hidden>
+                <strong>Read it carefully.</strong> Years are held out, but <strong>84.9%</strong> of test firms already appear in the training years (91.2% of test rows). The higher number is not clean out-of-sample skill.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- budget -->
+        <div class="panel" id="p-budget" role="tabpanel" aria-labelledby="tab-budget" hidden>
+          <div class="demo-grid">
+            <div>
+              <p class="demo-kicker">Drag to set how many alerts the team can work</p>
+              <div class="range-wrap">
+                <label for="k-slider" class="sr-only">Alerts worked per period</label>
+                <input type="range" id="k-slider" min="0" max="4" step="1" value="0">
+                <div class="ticks" aria-hidden="true"><span>100</span><span>500</span><span>1k</span><span>2k</span><span>5k</span></div>
+              </div>
+              <div class="readout">
+                <div><span>Precision</span><b id="k-prec">12.0%</b></div>
+                <div><span>Recall</span><b id="k-rec">1.1%</b></div>
+                <div><span>Lift</span><b id="k-lift">42.5×</b></div>
+              </div>
+            </div>
+            <div>
+              <p class="big-label">Alerts worked</p>
+              <p class="big" id="k-count">100</p>
+              <p class="big-label" id="k-say">12 of every 100 alerts are real. Base rate is 0.28%.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- bands -->
+        <div class="panel" id="p-bands" role="tabpanel" aria-labelledby="tab-bands" hidden>
+          <div class="demo-grid">
+            <div>
+              <p class="demo-kicker">Bad rate by score band, holdout — hover or tap a band</p>
+              <div class="bands" id="bands">
+                <button class="band" style="--h:100%" data-band="0" aria-label="Band 419 to 531: 60.6 percent bad rate, 1,887 applicants"><span class="val">60.6%</span><span class="col"></span><span class="lab">419–531</span></button>
+                <button class="band" style="--h:36%" data-band="1" aria-label="Band 531 to 558: 21.9 percent bad rate, 1,842 applicants"><span class="val">21.9%</span><span class="col"></span><span class="lab">531–558</span></button>
+                <button class="band" style="--h:21%" data-band="2" aria-label="Band 558 to 579: 12.7 percent bad rate, 1,891 applicants"><span class="val">12.7%</span><span class="col"></span><span class="lab">558–579</span></button>
+                <button class="band" style="--h:15%" data-band="3" aria-label="Band 579 to 601: 9.3 percent bad rate, 1,960 applicants"><span class="val">9.3%</span><span class="col"></span><span class="lab">579–601</span></button>
+                <button class="band" style="--h:7%" data-band="4" aria-label="Band 601 and above: 4.0 percent bad rate, 1,926 applicants"><span class="val">4.0%</span><span class="col"></span><span class="lab">601+</span></button>
+              </div>
+              <p class="bar-note">Bar height is the bad rate in each band. Same model, sorted by score.</p>
+            </div>
+            <div>
+              <p class="big-label" id="band-name">Whole book</p>
+              <p class="big" id="band-value">21.5%</p>
+              <p class="big-label" id="band-detail">default rate across 9,506 holdout applications</p>
+              <p class="band-sel" id="band-sel" aria-live="polite">At a 560 cut-off: 58.6% approved, 40.1% bad rate inside the declined group.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="approach" aria-labelledby="approach-title">
     <div class="wrap">
       <div class="sec-head reveal">
-        <div class="sec-num">03 — Approach</div>
+        <div class="sec-num">04 — Approach</div>
         <div><h2 id="approach-title">Four habits that show up in everything I build.</h2></div>
       </div>
 
@@ -388,7 +612,7 @@
   <section id="about" aria-labelledby="about-title">
     <div class="wrap">
       <div class="sec-head reveal">
-        <div class="sec-num">04 — About</div>
+        <div class="sec-num">05 — About</div>
         <div><h2 id="about-title">A statistician's training, an engineer's habits.</h2></div>
       </div>
 
@@ -426,7 +650,7 @@
   <section id="experience" aria-labelledby="exp-title">
     <div class="wrap">
       <div class="sec-head reveal">
-        <div class="sec-num">05 — Background</div>
+        <div class="sec-num">06 — Background</div>
         <div><h2 id="exp-title">Where the habits came from.</h2></div>
       </div>
 
@@ -462,7 +686,7 @@
   <section id="toolkit" aria-labelledby="toolkit-title">
     <div class="wrap">
       <div class="sec-head reveal">
-        <div class="sec-num">06 — Toolkit</div>
+        <div class="sec-num">07 — Toolkit</div>
         <div><h2 id="toolkit-title">What I build with.</h2></div>
       </div>
 
@@ -489,17 +713,17 @@
 
   <section class="contact" id="contact" aria-labelledby="contact-title">
     <div class="wrap">
-      <div class="sec-num" style="margin-bottom:18px">07 — Contact</div>
+      <div class="sec-num" style="margin-bottom:18px">08 — Contact</div>
       <h2 id="contact-title">Working on something where the evaluation is the hard part?</h2>
       <p>
         I'm looking for a role in machine learning or data science where I can own delivery end to end —
         the model, the measurement, and the explanation to the people who use the output.
       </p>
       <div class="links">
-        <a class="link" href="mailto:owentsebe@gmail.com">
+        <button class="link" type="button" id="copy-email" data-email="owentsebe@gmail.com" aria-label="Copy email address owentsebe@gmail.com">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
-          owentsebe@gmail.com
-        </a>
+          <span id="copy-label">owentsebe@gmail.com</span>
+        </button>
         <a class="link" href="https://github.com/ok-oj">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 00-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1.1 1.9 2.8 1.4 3.5 1 .1-.8.4-1.4.8-1.7-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 016 0C17.9 4.7 19 5 19 5c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0012 .5z"/></svg>
           github.com/ok-oj
@@ -522,14 +746,190 @@
 </footer>
 
 <script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(hover: hover)').matches || matchMedia('(pointer: fine)').matches;
+
   document.getElementById('year').textContent = new Date().getFullYear();
 
+  /* --- header state + active section --- */
   const head = document.querySelector('.site-head');
-  const onScroll = () => head.classList.toggle('scrolled', window.scrollY > 8);
-  onScroll();
+  const onScroll = () => head.classList.toggle('scrolled', scrollY > 8);
   addEventListener('scroll', onScroll, {passive: true});
+  onScroll();
 
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const navLinks = [...document.querySelectorAll('nav a')];
+  const byId = new Map(navLinks.map(a => [a.getAttribute('href').slice(1), a]));
+  const spy = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      navLinks.forEach(a => a.removeAttribute('aria-current'));
+      const link = byId.get(e.target.id);
+      if (link) link.setAttribute('aria-current', 'true');
+    }
+  }, {rootMargin: '-45% 0px -50% 0px'});
+  document.querySelectorAll('section[id]').forEach(s => spy.observe(s));
+
+  /* --- cursor lens: dot grid lights up under the pointer --- */
+  const hero = document.querySelector('.hero');
+  const lens = hero.querySelector('.lens');
+  if (fine && !reduce) {
+    let raf = 0, px = 0, py = 0;
+    const paint = () => {
+      raf = 0;
+      lens.style.setProperty('--mx', px + 'px');
+      lens.style.setProperty('--my', py + 'px');
+    };
+    hero.addEventListener('pointerenter', () => hero.classList.add('lens-on'));
+    hero.addEventListener('pointerleave', () => hero.classList.remove('lens-on'));
+    hero.addEventListener('pointermove', (e) => {
+      const r = hero.getBoundingClientRect();
+      px = e.clientX - r.left;
+      py = e.clientY - r.top;
+      if (!raf) raf = requestAnimationFrame(paint);
+    }, {passive: true});
+  }
+
+  /* --- tabs --- */
+  const tabs = [...document.querySelectorAll('.tab')];
+  const panels = tabs.map(t => document.getElementById(t.getAttribute('aria-controls')));
+  const selectTab = (i, focus) => {
+    tabs.forEach((t, j) => {
+      const on = i === j;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      panels[j].classList.toggle('active', on);
+      panels[j].hidden = !on;
+    });
+    if (focus) tabs[i].focus();
+    if (i === 0) paintProtocol();
+    if (i === 2) paintBands();
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => selectTab(i, false));
+    t.addEventListener('keydown', (e) => {
+      const k = e.key;
+      if (k === 'ArrowRight' || k === 'ArrowLeft') {
+        e.preventDefault();
+        selectTab((i + (k === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length, true);
+      } else if (k === 'Home' || k === 'End') {
+        e.preventDefault();
+        selectTab(k === 'Home' ? 0 : tabs.length - 1, true);
+      }
+    });
+  });
+
+  /* --- protocol toggle --- */
+  const protoBtns = [...document.querySelectorAll('.seg [data-proto]')];
+  const aucVal = document.getElementById('auc-val');
+  const aucSub = document.getElementById('auc-sub');
+  const protoCaption = document.getElementById('proto-caption');
+  const callout = document.getElementById('proto-callout');
+  let proto = 'grouped';
+
+  function paintProtocol() {
+    const grouped = proto === 'grouped';
+    document.getElementById('bar-grouped').classList.toggle('on', grouped);
+    document.getElementById('bar-temporal').classList.toggle('on', !grouped);
+    aucVal.textContent = grouped ? '0.816' : '0.884';
+    protoCaption.textContent = grouped ? 'The number to quote' : 'The number that needs a caveat';
+    aucSub.textContent = grouped
+      ? 'ROC AUC for a company the model has never seen'
+      : 'ROC AUC on the following years — but not clean';
+    callout.hidden = grouped;
+    protoBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.proto === proto)));
+  }
+  protoBtns.forEach(b => b.addEventListener('click', () => { proto = b.dataset.proto; paintProtocol(); }));
+  paintProtocol();
+
+  /* --- budget slider --- */
+  const KS = [
+    {k: '100',  prec: '12.0%', rec: '1.1%', lift: '42.5×', say: '12 of every 100 alerts are real. Base rate is 0.28%.'},
+    {k: '500',  prec: '4.0%',  rec: '1.9%', lift: '14.2×', say: 'Ranking still beats random by 14×, but only 4 in 100 are real.'},
+    {k: '1,000', prec: '2.3%', rec: '2.2%', lift: '8.1×',  say: 'At a thousand alerts you are close to the base rate again.'},
+    {k: '2,000', prec: '1.9%', rec: '3.5%', lift: '6.6×',  say: 'Recall climbs slowly. Most of the book is still out of reach.'},
+    {k: '5,000', prec: '1.5%', rec: '7.1%', lift: '5.3×',  say: 'Five thousand alerts for 7% of cases — the honest ceiling here.'}
+  ];
+  const slider = document.getElementById('k-slider');
+  const kCount = document.getElementById('k-count');
+  const kPrec = document.getElementById('k-prec');
+  const kRec = document.getElementById('k-rec');
+  const kLift = document.getElementById('k-lift');
+  const kSay = document.getElementById('k-say');
+  function paintBudget() {
+    const d = KS[Number(slider.value)];
+    kCount.textContent = d.k;
+    kPrec.textContent = d.prec;
+    kRec.textContent = d.rec;
+    kLift.textContent = d.lift;
+    kSay.textContent = d.say;
+  }
+  slider.addEventListener('input', paintBudget);
+  paintBudget();
+
+  /* --- bands --- */
+  const BANDS = [
+    {name: 'Band 419–531', value: '60.6%', detail: '1,887 holdout applicants · the declined tail'},
+    {name: 'Band 531–558', value: '21.9%', detail: '1,842 holdout applicants'},
+    {name: 'Band 558–579', value: '12.7%', detail: '1,891 holdout applicants'},
+    {name: 'Band 579–601', value: '9.3%',  detail: '1,960 holdout applicants'},
+    {name: 'Band 601+',    value: '4.0%',  detail: '1,926 holdout applicants · 4.0% of them defaulted'}
+  ];
+  const bandBtns = [...document.querySelectorAll('.band')];
+  const bandName = document.getElementById('band-name');
+  const bandValue = document.getElementById('band-value');
+  const bandDetail = document.getElementById('band-detail');
+  const bandSel = document.getElementById('band-sel');
+  let bandIdx = null;
+
+  function paintBands() {
+    bandBtns.forEach((b, i) => b.classList.toggle('on', i === bandIdx));
+    if (bandIdx === null) {
+      bandName.textContent = 'Whole book';
+      bandValue.textContent = '21.5%';
+      bandDetail.textContent = 'default rate across 9,506 holdout applications';
+      bandSel.textContent = 'At a 560 cut-off: 58.6% approved, 40.1% bad rate inside the declined group.';
+      return;
+    }
+    const d = BANDS[bandIdx];
+    bandName.textContent = d.name;
+    bandValue.textContent = d.value;
+    bandDetail.textContent = d.detail;
+    bandSel.textContent = 'Tap or hover another band to compare.';
+  }
+  bandBtns.forEach((btn, i) => {
+    btn.addEventListener('pointerenter', () => { bandIdx = i; paintBands(); });
+    btn.addEventListener('pointerleave', () => { bandIdx = null; paintBands(); });
+    btn.addEventListener('focus', () => { bandIdx = i; paintBands(); });
+    btn.addEventListener('blur', () => { bandIdx = null; paintBands(); });
+    btn.addEventListener('click', () => { bandIdx = i; paintBands(); });
+  });
+  paintBands();
+
+  /* --- copy email --- */
+  const copyBtn = document.getElementById('copy-email');
+  const copyLabel = document.getElementById('copy-label');
+  copyBtn.addEventListener('click', async () => {
+    const email = copyBtn.dataset.email;
+    try {
+      await navigator.clipboard.writeText(email);
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = email;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+    }
+    copyLabel.textContent = 'Copied to clipboard';
+    copyBtn.classList.add('copied');
+    setTimeout(() => {
+      copyLabel.textContent = email;
+      copyBtn.classList.remove('copied');
+    }, 1800);
+  });
+
+  /* --- reveal on scroll --- */
   if (!reduce && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver((entries) => {
       for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
@@ -538,6 +938,7 @@
   } else {
     document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
   }
+})();
 </script>
 </body>
 </html>
