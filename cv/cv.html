@@ -103,45 +103,45 @@
 
     <article class="entry">
       <div class="entry-head">
-        <h3 class="entry-title">Corporate credit ratings from financial ratios</h3>
-        <span class="entry-when">Python · scikit-learn · pytest · CI</span>
+        <h3 class="entry-title">Grading corporate borrowers from their financials</h3>
+        <span class="entry-when">Python · scikit-learn</span>
       </div>
+      <p class="entry-sub">Reproduces an agency rating from 16 financial ratios — the input to probability of default and expected loss.</p>
       <ul>
-        <li>7,800 agency ratings for 678 companies from 16 ratios plus sector: grouped cross-validation by obligor gives <span class="num">ROC AUC 0.816 (SD 0.030)</span>; the 0.884 temporal figure is reported with its caveat — 84.9% of test firms already appear in the training years.</li>
-        <li><span class="num">Quadratic kappa 0.499</span> over four grades, with the blind spot documented: CCC–D predicted for 0.8% of rows against a 3.3% base rate.</li>
+        <li><strong>AUC 0.816</strong> on companies it had never seen (0.5 is a coin flip), with <strong>0.499 quadratic kappa</strong> across four grades. A year-by-year test scored 0.884 — reported with the caveat that 84.9% of those firms appear in the training years.</li>
       </ul>
     </article>
 
     <article class="entry">
       <div class="entry-head">
-        <h3 class="entry-title">Retail application scorecard</h3>
-        <span class="entry-when">Python · WOE binning · points scaling</span>
+        <h3 class="entry-title">A retail scorecard a credit committee can read</h3>
+        <span class="entry-when">Python · WOE binning · points</span>
       </div>
+      <p class="entry-sub">A points score with a reason code for every decline — the form a lender can actually deploy.</p>
       <ul>
-        <li>Monotone weight-of-evidence binning from scratch, points scaling (600 at 20:1 odds, 20 points to double) and adverse-action reason codes; holdout <span class="num">Gini 0.636 / KS 0.480</span> on 9,506 applications.</li>
-        <li>Bands split a 21.5% default population into 4.0% and 60.6%, with 58.6% approved at the cut-off; PSI monitoring and tests that points sum to the score.</li>
+        <li>Holdout <strong>Gini 0.636 / KS 0.480</strong> on 9,506 applications: the best band defaults at 4.0%, the worst at 60.6%, with 58.6% approved at the cut-off. Bins are monotone, so no variable can score better as risk rises.</li>
       </ul>
     </article>
 
     <article class="entry">
       <div class="entry-head">
-        <h3 class="entry-title">AML alert triage under a fixed analyst budget</h3>
+        <h3 class="entry-title">Finding the few real alerts in financial-crime monitoring</h3>
         <span class="entry-when">Python · 5.08M transactions</span>
       </div>
+      <p class="entry-sub">Ranks accounts for review when the team can work only a few hundred alerts a week.</p>
       <ul>
-        <li>5.08M transactions, strictly out of time: <span class="num">12.0% precision in the top 100 alerts — 42.5× lift</span> at a 0.28% base rate, decaying to 1.5% at 5,000.</li>
-        <li>Found and fixed a target leak that inflated the first model from AUC 0.657 to 0.834; the builder now rejects any split where labels start before the feature window.</li>
+        <li><strong>12.0% precision in the top 100 alerts</strong> — 42.5× better than random at a 0.28% base rate. The first version leaked the answer (AUC 0.834); I found it, fixed it to 0.657, and added a test that blocks the bug.</li>
       </ul>
     </article>
 
     <article class="entry">
       <div class="entry-head">
-        <h3 class="entry-title">Randomised A/B test: we did not ship</h3>
+        <h3 class="entry-title">An A/B test that stopped a bad release</h3>
         <span class="entry-when">Python · 90,189 players</span>
       </div>
+      <p class="entry-sub">Randomised test of a product change: did it help, and by enough to matter?</p>
       <ul>
-        <li>Day-1 retention looked flat; 7-day retention fell <span class="num">0.82 pp (p=0.0016, Holm 0.0031)</span> — do not ship, on a metric fixed before the read.</li>
-        <li>Toolkit behind it: power and MDE, sample-ratio checks, O'Brien-Fleming boundaries, CUPED and a written ship/hold/reject rule; 45 tests, including simulated error rates.</li>
+        <li>Day-1 retention looked flat; <strong>day-7 fell 0.82 pp</strong> (p=0.0016, Holm-corrected 0.0031) — so it did not ship. Built the toolkit behind it: power, sample-ratio checks, sequential boundaries, CUPED.</li>
       </ul>
     </article>
   </section>
