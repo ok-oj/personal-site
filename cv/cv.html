@@ -24,12 +24,12 @@
   }
   .page{
     width:210mm;min-height:297mm;
-    padding:8mm 14mm 4mm;
+    padding:7mm 14mm 3mm;
     margin:0 auto;display:flex;flex-direction:column;
   }
 
   .name{
-    font-family:var(--serif);font-weight:600;font-size:22pt;line-height:1.05;
+    font-family:var(--serif);font-weight:600;font-size:21pt;line-height:1.05;
     letter-spacing:-.012em;color:var(--ink);margin:0 0 1.8mm;
   }
   .role{
@@ -41,14 +41,14 @@
   .contact .sep{color:#C2BCAF;padding:0 1.6mm}
   .rule{height:.6pt;background:var(--ink);margin:3.2mm 0 3.8mm}
 
-  .sec{margin:0 0 2.5mm}
+  .sec{margin:0 0 2.2mm}
   h2{
     font-size:7.2pt;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
     color:var(--faint);margin:0 0 1.6mm;padding-bottom:.8mm;border-bottom:.5pt solid var(--rule);
   }
   .summary{margin:0;line-height:1.44}
 
-  .entry{margin:0 0 1.6mm}
+  .entry{margin:0 0 1.2mm}
   .entry:last-child{margin-bottom:0}
   .entry-head{display:flex;justify-content:space-between;align-items:baseline;gap:4mm}
   .entry-title{font-family:var(--serif);font-weight:600;font-size:10.4pt;color:var(--ink);letter-spacing:-.005em;margin:0}
@@ -57,7 +57,7 @@
   .stack{font-size:7.6pt;color:var(--faint);margin:.6mm 0 0}
 
   ul{margin:0;padding-left:3.2mm}
-  li{margin:0 0 .2mm;padding-left:.3mm}
+  li{margin:0 0 .12mm;padding-left:.3mm}
   li::marker{color:#B3AC9E}
   strong{font-weight:600;color:var(--ink)}
   .num{}
@@ -93,8 +93,7 @@
     <p class="summary">
       Data analyst and machine-learning practitioner. I build models end to end and publish the
       evaluation alongside them — grouped and temporal holdouts, calibration set against
-      discrimination, precision at a fixed operating budget. Two years of professional data work sit behind
-      that; the modelling itself is public, tested and documented.
+      discrimination, precision at a fixed operating budget. Two years of professional data work sit behind that.
     </p>
   </section>
 
@@ -144,6 +143,16 @@
         <li>Toolkit behind it: power and MDE, sample-ratio checks, O'Brien-Fleming boundaries, CUPED and a written ship/hold/reject rule; 45 tests, including simulated error rates.</li>
       </ul>
     </article>
+
+    <article class="entry">
+      <div class="entry-head">
+        <h3 class="entry-title">Khanyi — a South African AI chatbot</h3>
+        <span class="entry-when">In progress · Python · Snowflake</span>
+      </div>
+      <ul>
+        <li>Building a conversational AI assistant for a South African audience; Python and Snowflake form the working stack.</li>
+      </ul>
+    </article>
   </section>
 
   <section class="sec">
@@ -190,15 +199,15 @@
     <h2>Technical skills</h2>
     <dl class="skills">
       <dt>Languages</dt>
-      <dd>Python (pandas, NumPy, scikit-learn, statsmodels), SQL, Bash, Git</dd>
+      <dd>Python (pandas, NumPy, scikit-learn, statsmodels), SQL, Snowflake, Bash, Git</dd>
       <dt>Modelling</dt>
       <dd>Logistic and GLM models, regularised regression, tree ensembles, gradient boosting; grouped and temporal validation, ROC/PR AUC, Gini, KS, Brier, PSI, kappa</dd>
       <dt>Experimentation</dt>
-      <dd>Power and minimum detectable effect, sequential analysis, CUPED, multiple-comparison control, sample-ratio checks</dd>
+      <dd>Power and MDE, sequential analysis, CUPED, multiple-comparison control, sample-ratio checks</dd>
       <dt>Reporting</dt>
-      <dd>Power BI dashboards, advanced Excel, automated reporting, KPI and compliance monitoring</dd>
+      <dd>Power BI, advanced Excel, automated reporting, KPI and compliance monitoring</dd>
       <dt>Engineering</dt>
-      <dd>ETL over SQL and NoSQL stores, pytest, strict typing, CI with GitHub Actions, uv packaging; documented method, assumptions and data lineage</dd>
+      <dd>ETL over SQL and NoSQL, pytest, strict typing, CI with GitHub Actions, uv; documented method and data lineage</dd>
     </dl>
   </section>
 
