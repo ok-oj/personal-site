@@ -378,9 +378,9 @@
       </div>
 
       <div class="strip" role="list">
-        <span role="listitem"><b>3</b> end-to-end builds</span>
+        <span role="listitem"><b>4</b> end-to-end builds</span>
         <span role="listitem"><b>5.1M</b> events modelled</span>
-        <span role="listitem"><b>36</b> tests in the largest repo</span>
+        <span role="listitem"><b>45</b> tests in the largest repo</span>
         <span role="listitem"><b>1</b> leak caught before shipping</span>
       </div>
     </div>
@@ -424,7 +424,7 @@
       <div class="sec-head reveal">
         <div class="sec-num">02 — Selected work</div>
         <div>
-          <h2 id="work-title">Three projects, each answering a harder question than accuracy.</h2>
+          <h2 id="work-title">Four projects, each answering a harder question than accuracy.</h2>
         </div>
       </div>
 
@@ -470,11 +470,25 @@
           </div>
           <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
         </a>
+
+        <a class="row reveal" href="https://github.com/ok-oj/ab-testing">
+          <span class="n">04</span>
+          <div>
+            <h3>An experiment that should not have shipped</h3>
+            <p class="sub">Ninety thousand players, one gate moved. Day-1 retention looked flat; 7-day retention fell 4.3%. Power, SRM, sequential boundaries and CUPED in the toolkit behind it.</p>
+          </div>
+          <div class="res">
+            <div><span>Players randomised</span><b>90,189</b></div>
+            <div><span>7-day retention</span><b>−0.82 pp</b></div>
+            <div><span>p, Holm-adjusted</span><b>0.0031</b></div>
+          </div>
+          <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+        </a>
       </div>
 
       <p class="work-note reveal">
         <span class="dot" aria-hidden="true"></span>
-        <span>All three are complete repositories: pipeline, tests, CI and a written report. The next build is an experimentation toolkit — power and MDE, sequential testing, variance reduction.</span>
+        <span>All four are complete repositories: pipeline, tests, CI and a written report. Each one reports the result that makes it look worse, because that is the part a reviewer would have found.</span>
       </p>
     </div>
   </section>
